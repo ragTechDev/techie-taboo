@@ -6,12 +6,13 @@ import {
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
 
+// /manufacturer and /packaging are team tools: open them by URL
 export function Navigation() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
-        <div className="mr-4 flex">
-          <a className="mr-6 flex items-center space-x-2" href="/">
+        <div className="mr-1 flex sm:mr-4">
+          <a className="mr-1 flex items-center space-x-2 sm:mr-6" href="/">
             <object
               type="image/svg+xml"
               data="/favicon.svg"
@@ -31,7 +32,7 @@ export function Navigation() {
             <NavigationMenuItem>
               <NavigationMenuLink
                 href="/"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-accent-foreground data-[state=open]:bg-accent/50"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-2 py-2 sm:px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-accent-foreground data-[state=open]:bg-accent/50"
               >
                 Card Generator
               </NavigationMenuLink>
@@ -39,26 +40,8 @@ export function Navigation() {
 
             <NavigationMenuItem>
               <NavigationMenuLink
-                href="/manufacturer"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-accent-foreground data-[state=open]:bg-accent/50"
-              >
-                Manufacturer
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                href="/packaging"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-accent-foreground data-[state=open]:bg-accent/50"
-              >
-                Packaging
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <NavigationMenuLink
                 href="/glossary"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-accent-foreground data-[state=open]:bg-accent/50"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-2 py-2 sm:px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-accent-foreground data-[state=open]:bg-accent/50"
               >
                 Glossary Generator
               </NavigationMenuLink>
@@ -67,8 +50,8 @@ export function Navigation() {
         </NavigationMenu>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <Button variant="ghost" size="sm">
-            Contact
+          <Button variant="ghost" size="sm" className="px-2 sm:px-3" asChild>
+            <a href="https://ragtechdev.com/contact">Contact</a>
           </Button>
         </div>
       </div>

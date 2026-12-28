@@ -8,12 +8,10 @@ describe("Navigation", () => {
     expect(
       screen.getByRole("link", { name: /card generator/i }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /manufacturer/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /contact/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /contact/i })).toHaveAttribute(
+      "href",
+      "https://ragtechdev.com/contact",
+    );
   });
 
   it("has correct link destinations", () => {
@@ -22,12 +20,15 @@ describe("Navigation", () => {
     const cardGeneratorLink = screen.getByRole("link", {
       name: /card generator/i,
     });
-    const manufacturerLink = screen.getByRole("link", {
-      name: /manufacturer/i,
-    });
 
     expect(cardGeneratorLink).toHaveAttribute("href", "/");
-    expect(manufacturerLink).toHaveAttribute("href", "/manufacturer");
+  });
+
+  it("keeps the team pages out of the menu", () => {
+    render(<Navigation />);
+
+    expect(screen.queryByText(/manufacturer/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/packaging/i)).not.toBeInTheDocument();
   });
 
   it("shows brand name and logo", () => {

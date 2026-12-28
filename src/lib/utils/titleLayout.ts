@@ -15,7 +15,7 @@ const HYPHEN_BREAK_BELOW = 36;
 const LINE_STYLES = [
   { maxSize: 54, lineY: [90] },
   { maxSize: 44, lineY: [65, 110] },
-  { maxSize: 36, lineY: [44, 82, 120] },
+  { maxSize: 36, lineY: [54, 90, 126] },
 ];
 
 /** Every way to split the parts into the given number of lines. */

@@ -189,7 +189,6 @@ export default function Manufacturer() {
   const enabledEditions = new Set([
     "VARIETY_PACK",
     "SOFTWARE_INTERVIEW_EXTENSION",
-    "PRODUCT_EXPERIENCE_PACK",
   ]);
 
   const edition =

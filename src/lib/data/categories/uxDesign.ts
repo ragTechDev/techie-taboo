@@ -67,7 +67,7 @@ export const uxDesignTabooList: TabooWord[] = [
   {
     index: 9,
     word: "Accessibility",
-    taboo: ["Contrast", "Inclusive", "Disability", "WCAG", "Screen Reader"],
+    taboo: ["A11y", "Inclusive", "Disability", "WCAG", "Screen Reader"],
     explanation:
       "Designing products that can be used by people with diverse abilities.",
     category: "UX Design",

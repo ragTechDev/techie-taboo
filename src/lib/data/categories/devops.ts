@@ -37,7 +37,7 @@ export const devopsTabooList: TabooWord[] = [
   {
     index: 5,
     word: "Kubernetes",
-    taboo: ["Google", "Container", "Orchestration", "Docker", "Cluster"],
+    taboo: ["K8s", "Container", "Orchestration", "Docker", "Cluster"],
     explanation:
       "A platform that automates deploying, scaling, and managing apps packaged in containers across clusters of machines.",
     category: "DevOps",

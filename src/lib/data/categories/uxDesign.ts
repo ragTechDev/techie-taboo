@@ -5,14 +5,14 @@ export const uxDesignTabooList: TabooWord[] = [
   {
     index: 1,
     word: "User Experience",
-    taboo: ["UX", "Design", "Interface", "Journey", "Interaction"],
+    taboo: ["Usability", "Design", "Interface", "Journey", "Interaction"],
     explanation: "How a person feels when using a product, system, or service.",
     category: "UX Design",
   },
   {
     index: 2,
     word: "User Interface",
-    taboo: ["UI", "Design", "Visual", "Screen", "Layout"],
+    taboo: ["Button", "Design", "Visual", "Screen", "Layout"],
     explanation:
       "The visual elements and controls that people use to interact with a product.",
     category: "UX Design",
@@ -43,7 +43,7 @@ export const uxDesignTabooList: TabooWord[] = [
   {
     index: 6,
     word: "Information Architecture",
-    taboo: ["IA", "Structure", "Organization", "Navigation", "Hierarchy"],
+    taboo: ["Sitemap", "Structure", "Organization", "Navigation", "Hierarchy"],
     explanation:
       "Organizing and structuring content so users can find what they need.",
     category: "UX Design",
@@ -67,7 +67,7 @@ export const uxDesignTabooList: TabooWord[] = [
   {
     index: 9,
     word: "Accessibility",
-    taboo: ["A11y", "Inclusive", "Disability", "WCAG", "Screen Reader"],
+    taboo: ["Contrast", "Inclusive", "Disability", "WCAG", "Screen Reader"],
     explanation:
       "Designing products that can be used by people with diverse abilities.",
     category: "UX Design",
@@ -146,7 +146,7 @@ export const uxDesignTabooList: TabooWord[] = [
   {
     index: 19,
     word: "Call to Action",
-    taboo: ["CTA", "Button", "Click", "Prompt", "Conversion"],
+    taboo: ["Subscribe", "Button", "Click", "Prompt", "Conversion"],
     explanation: "A prompt that encourages users to take a specific action.",
     category: "UX Design",
   },
@@ -324,7 +324,7 @@ export const uxDesignTabooList: TabooWord[] = [
   {
     index: 42,
     word: "Minimum Viable Product",
-    taboo: ["MVP", "Basic", "Launch", "Features", "Test"],
+    taboo: ["Prototype", "Basic", "Launch", "Features", "Test"],
     explanation:
       "The simplest version of a product with just enough features to gather feedback.",
     category: "UX Design",
@@ -420,7 +420,7 @@ export const uxDesignTabooList: TabooWord[] = [
   {
     index: 54,
     word: "Interaction Design",
-    taboo: ["IxD", "Behavior", "Animation", "Feedback", "Response"],
+    taboo: ["Gesture", "Behavior", "Animation", "Feedback", "Response"],
     explanation:
       "Designing how users interact with and navigate through a product.",
     category: "UX Design",

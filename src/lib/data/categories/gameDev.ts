@@ -109,7 +109,7 @@ export const gameDevTabooList: TabooWord[] = [
   {
     index: 14,
     word: "NPC",
-    taboo: ["Non-Player Character", "AI", "Bot", "Enemy", "Villager"],
+    taboo: ["Quest", "AI", "Bot", "Enemy", "Villager"],
     explanation:
       "Characters in a game controlled by the computer rather than human players.",
     category: "Game Dev",
@@ -229,13 +229,7 @@ export const gameDevTabooList: TabooWord[] = [
   {
     index: 29,
     word: "LOD",
-    taboo: [
-      "Level of Detail",
-      "Distance",
-      "Optimize",
-      "Quality",
-      "Performance",
-    ],
+    taboo: ["Polygon", "Distance", "Optimize", "Quality", "Performance"],
     explanation:
       "Automatically swapping a detailed 3D model for a simpler one as it gets further away, so the GPU isn't wasted on distant detail.",
     category: "Game Dev",
@@ -315,7 +309,7 @@ export const gameDevTabooList: TabooWord[] = [
   {
     index: 39,
     word: "HUD",
-    taboo: ["Heads-Up Display", "UI", "Interface", "Health", "Score"],
+    taboo: ["Screen", "UI", "Interface", "Health", "Score"],
     explanation:
       "The on-screen display showing important information like health, ammo, and score.",
     category: "Game Dev",
@@ -434,7 +428,7 @@ export const gameDevTabooList: TabooWord[] = [
   {
     index: 54,
     word: "DLC",
-    taboo: ["Downloadable Content", "Expansion", "Add-on", "Extra", "Purchase"],
+    taboo: ["Season Pass", "Expansion", "Add-on", "Extra", "Purchase"],
     explanation:
       "Additional content released after a game's launch that players can download.",
     category: "Game Dev",

@@ -29,7 +29,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 4,
     word: "Two-Factor Authentication",
-    taboo: ["2FA", "MFA", "Code", "SMS", "Verify"],
+    taboo: ["Password", "MFA", "Code", "SMS", "Verify"],
     explanation:
       "A security process requiring two different forms of identification to access an account.",
     category: "Cybersecurity",
@@ -61,7 +61,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 8,
     word: "Cross-Site Scripting",
-    taboo: ["XSS", "JavaScript", "Injection", "Browser", "Attack"],
+    taboo: ["Website", "JavaScript", "Injection", "Browser", "Attack"],
     explanation:
       "Planting malicious scripts in a trusted website so they silently run in other users' browsers.",
     category: "Cybersecurity",
@@ -69,7 +69,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 9,
     word: "Man-in-the-Middle",
-    taboo: ["MITM", "Intercept", "Eavesdrop", "Attack", "Between"],
+    taboo: ["WiFi", "Intercept", "Eavesdrop", "Attack", "Between"],
     explanation:
       "Secretly intercepting and possibly altering communication between two parties.",
     category: "Cybersecurity",
@@ -100,7 +100,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 13,
     word: "Intrusion Detection System",
-    taboo: ["IDS", "Monitor", "Alert", "Network", "Threat"],
+    taboo: ["Firewall", "Monitor", "Alert", "Network", "Threat"],
     explanation:
       "Software that monitors networks for suspicious activity and alerts administrators.",
     category: "Cybersecurity",
@@ -108,7 +108,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 14,
     word: "Security Operations Center",
-    taboo: ["SOC", "Monitor", "Team", "Incident", "Response"],
+    taboo: ["Analyst", "Monitor", "Team", "Incident", "Response"],
     explanation:
       "A centralized unit that monitors and analyzes security across an organization.",
     category: "Cybersecurity",
@@ -124,7 +124,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 16,
     word: "Security Information and Event Management",
-    taboo: ["SIEM", "Logs", "Analysis", "Correlation", "Alert"],
+    taboo: ["Splunk", "Logs", "Analysis", "Correlation", "Alert"],
     explanation:
       "A system that collects and correlates security logs across an organization to detect threats in real time.",
     category: "Cybersecurity",
@@ -212,7 +212,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 27,
     word: "Command and Control",
-    taboo: ["C2", "Server", "Botnet", "Remote", "Malware"],
+    taboo: ["Hacker", "Server", "Botnet", "Remote", "Malware"],
     explanation:
       "Infrastructure used by attackers to communicate with and control compromised systems.",
     category: "Cybersecurity",
@@ -228,7 +228,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 29,
     word: "Advanced Persistent Threat",
-    taboo: ["APT", "Targeted", "Long-term", "Nation", "Sophisticated"],
+    taboo: ["Stealth", "Targeted", "Long-term", "Nation", "Sophisticated"],
     explanation:
       "A prolonged and targeted cyberattack where attackers gain and maintain access.",
     category: "Cybersecurity",
@@ -236,7 +236,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 30,
     word: "Indicator of Compromise",
-    taboo: ["IOC", "Evidence", "Breach", "Forensic", "Sign"],
+    taboo: ["Clue", "Evidence", "Breach", "Forensic", "Sign"],
     explanation:
       "Pieces of evidence that indicate a system has been compromised.",
     category: "Cybersecurity",
@@ -306,7 +306,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 39,
     word: "Public Key Infrastructure",
-    taboo: ["PKI", "Certificate", "Encryption", "Digital", "Authority"],
+    taboo: ["Trust", "Certificate", "Encryption", "Digital", "Authority"],
     explanation:
       "The system of trusted authorities and digital certificates that makes encrypted, verified internet communication possible.",
     category: "Cybersecurity",
@@ -393,7 +393,7 @@ export const cybersecurityTabooList: TabooWord[] = [
   {
     index: 50,
     word: "Data Loss Prevention",
-    taboo: ["DLP", "Protect", "Leak", "Monitor", "Sensitive"],
+    taboo: ["Email", "Protect", "Leak", "Monitor", "Sensitive"],
     explanation:
       "Tools and processes to prevent sensitive data from leaving the organization.",
     category: "Cybersecurity",

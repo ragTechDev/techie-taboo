@@ -32,6 +32,23 @@ describe("card data", () => {
       .map((card) => card.word);
     expect(bad).toEqual([]);
   });
+
+  // The box rules already ban acronyms, so listing one wastes a slot
+  it("never lists the answer's own acronym", () => {
+    const bad = tabooList
+      .filter((card) => {
+        const parts = card.word.split(/[\s-]+/);
+        const acronyms = [parts, parts.filter((p: string) => /^[A-Z]/.test(p))]
+          .map((list) => list.map((p: string) => p[0]).join(""))
+          .filter((acronym) => acronym.length > 1)
+          .map((acronym) => acronym.toLowerCase());
+        return card.taboo.some((t: string) =>
+          acronyms.includes(t.toLowerCase()),
+        );
+      })
+      .map((card) => card.word);
+    expect(bad).toEqual([]);
+  });
 });
 
 describe.each(Object.entries(PACKAGING_EDITIONS))(

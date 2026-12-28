@@ -413,9 +413,8 @@ export function Packaging() {
                         setSelectedCategory(value);
                       }
                     }}
-                    data-testid="category-select"
                   >
-                    <SelectTrigger>
+                    <SelectTrigger data-testid="category-select">
                       <SelectValue placeholder="Select category or edition" />
                     </SelectTrigger>
                     <SelectContent>

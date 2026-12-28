@@ -1,43 +1,28 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("Navigation", () => {
-  test("should navigate between pages", async ({ page }) => {
-    await page.goto("/");
+test("menu shows the public pages and a working contact link", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Techie Taboo/);
 
-    // Check initial page
-    await expect(page).toHaveTitle(/Techie Taboo/);
-    await expect(
-      page.getByRole("link", { name: /card generator/i }),
-    ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Contact" })).toHaveAttribute(
+    "href",
+    "https://ragtechdev.com/contact",
+  );
+  await page.getByRole("link", { name: "Glossary Generator" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Techie Taboo Glossary" }),
+  ).toBeVisible();
+});
 
-    // Navigate to manufacturer page
-    await page.getByRole("link", { name: /manufacturer/i }).click();
-    await expect(page).toHaveURL(/.*manufacturer/);
-    await expect(
-      page.getByRole("heading", { name: /manufacturer download/i }),
-    ).toBeVisible();
+test("team pages stay out of the menu but open by URL", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Manufacturer" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Packaging" })).toHaveCount(0);
 
-    // Navigate back to home
-    await page.getByRole("link", { name: /card generator/i }).click();
-    await expect(page).toHaveURL(/\/$/);
-  });
-
-  test("should have responsive navigation", async ({ page }) => {
-    await page.goto("/");
-
-    // Desktop view
-    await page.setViewportSize({ width: 1200, height: 800 });
-    await expect(
-      page.getByRole("link", { name: "Techie Taboo" }),
-    ).toBeVisible();
-
-    // Mobile view - check logo instead since text is hidden
-    await page.setViewportSize({ width: 375, height: 667 });
-    await expect(
-      page.locator('object[aria-label="Techie Taboo"]'),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /manufacturer/i }),
-    ).toBeVisible();
-  });
+  await page.goto("/manufacturer");
+  await expect(page.getByTestId("download-cards-button")).toBeVisible();
+  await page.goto("/packaging");
+  await expect(page.getByTestId("packaging-svg")).toBeVisible();
 });

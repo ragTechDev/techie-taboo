@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { tabooList } from "../data/tabooList";
 import { PACKAGING_EDITIONS } from "../constants/editions";
 import { buildDeckPairs } from "../utils/deckBuilder";
+import { areSimilar } from "../utils/wordPairing";
 
 const toWords = (text: string) =>
   text
@@ -60,6 +61,13 @@ describe.each(Object.entries(PACKAGING_EDITIONS))(
     it("has the number of words promised on the box", () => {
       const promised = Object.values(counts).reduce((sum, n) => sum + n, 0);
       expect(deck.length * 2).toBe(promised);
+    });
+
+    it("keeps similar words off the same card", () => {
+      const bad = deck
+        .filter((c) => areSimilar(c.top, c.bottom))
+        .map((c) => `${c.top.word} / ${c.bottom.word}`);
+      expect(bad).toEqual([]);
     });
 
     it("never repeats a word", () => {

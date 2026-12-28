@@ -196,13 +196,7 @@ export const devopsTabooList: TabooWord[] = [
   {
     index: 25,
     word: "SRE",
-    taboo: [
-      "Site Reliability Engineering",
-      "Operations",
-      "Google",
-      "Uptime",
-      "Automation",
-    ],
+    taboo: ["Reliability", "Operations", "Google", "Uptime", "Automation"],
     explanation:
       "Applying software engineering principles to infrastructure and operations problems.",
     category: "DevOps",

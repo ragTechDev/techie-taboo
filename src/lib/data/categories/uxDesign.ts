@@ -425,4 +425,20 @@ export const uxDesignTabooList: TabooWord[] = [
       "Designing how users interact with and navigate through a product.",
     category: "UX Design",
   },
+  {
+    index: 55,
+    word: "Dark Mode",
+    taboo: ["Light", "Night", "Theme", "Screen", "Black"],
+    explanation:
+      "A display setting that shows pale text on a deep-coloured background, often used to reduce glare in low light.",
+    category: "UX Design",
+  },
+  {
+    index: 56,
+    word: "Eye Tracking",
+    taboo: ["Gaze", "Look", "Camera", "Attention", "Heatmap"],
+    explanation:
+      "A research method that records where people look on a screen and for how long.",
+    category: "UX Design",
+  },
 ];

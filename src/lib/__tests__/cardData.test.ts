@@ -34,11 +34,10 @@ describe("card data", () => {
   });
 });
 
-// The editions that can be downloaded on the Manufacturer page
-describe.each(["VARIETY_PACK", "SOFTWARE_INTERVIEW_EXTENSION"] as const)(
+describe.each(Object.entries(PACKAGING_EDITIONS))(
   "%s deck",
-  (editionId) => {
-    const counts = PACKAGING_EDITIONS[editionId].categoryCounts;
+  (editionId, edition) => {
+    const counts: Record<string, number> = edition.categoryCounts;
     const deck = buildDeckPairs(editionId, counts, tabooList);
 
     it("has the number of words promised on the box", () => {

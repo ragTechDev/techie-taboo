@@ -228,7 +228,7 @@ export const gameDevTabooList: TabooWord[] = [
   },
   {
     index: 29,
-    word: "LOD",
+    word: "Level of Detail",
     taboo: ["Polygon", "Distance", "Optimize", "Quality", "Performance"],
     explanation:
       "Automatically swapping a detailed 3D model for a simpler one as it gets further away, so the GPU isn't wasted on distant detail.",
@@ -308,7 +308,7 @@ export const gameDevTabooList: TabooWord[] = [
   },
   {
     index: 39,
-    word: "HUD",
+    word: "Heads-Up Display",
     taboo: ["Screen", "UI", "Interface", "Health", "Score"],
     explanation:
       "The on-screen display showing important information like health, ammo, and score.",

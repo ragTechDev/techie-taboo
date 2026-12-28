@@ -427,7 +427,7 @@ export const gameDevTabooList: TabooWord[] = [
   },
   {
     index: 54,
-    word: "DLC",
+    word: "Downloadable Content",
     taboo: ["Season Pass", "Expansion", "Add-on", "Extra", "Purchase"],
     explanation:
       "Additional content released after a game's launch that players can download.",

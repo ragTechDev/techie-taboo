@@ -277,13 +277,7 @@ export const dsaTabooList: TabooWord[] = [
   {
     index: 35,
     word: "Topological Sort",
-    taboo: [
-      "Directed Acyclic Graph",
-      "Order",
-      "Node",
-      "Dependencies",
-      "Linear",
-    ],
+    taboo: ["Graph", "Order", "Node", "Dependencies", "Linear"],
     explanation:
       "Ordering tasks so every dependency comes before the work that needs it, like a build order where prerequisites always come first.",
     category: "Data Structures & Algorithms",

@@ -29,7 +29,7 @@ export const gameDevTabooList: TabooWord[] = [
   {
     index: 4,
     word: "Frame Rate",
-    taboo: ["FPS", "Frames Per Second", "Smooth", "Performance", "60"],
+    taboo: ["FPS", "Gaming", "Smooth", "Performance", "60"],
     explanation:
       "How many images are displayed per second, affecting how smooth the game looks.",
     category: "Game Dev",

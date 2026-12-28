@@ -774,7 +774,7 @@ export const softwareEngineeringTabooList: TabooWord[] = [
   {
     index: 95,
     word: "Simple Storage Service",
-    taboo: ["Amazon Web Services", "Bucket", "Image", "Cloud", "Object"],
+    taboo: ["AWS", "Bucket", "Image", "Cloud", "Object"],
     explanation:
       "A cloud object storage service from AWS offering scalable storage for any type of data, accessed via buckets.",
     category: "Software Engineering",

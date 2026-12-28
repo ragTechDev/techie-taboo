@@ -822,7 +822,7 @@ export const softwareEngineeringTabooList: TabooWord[] = [
   {
     index: 101,
     word: "Test-Driven Development",
-    taboo: ["Red", "Green", "Refactor", "Test", "Code"],
+    taboo: ["Red", "Green", "Refactor", "First", "Code"],
     explanation:
       "Writing tests before writing code to ensure each feature meets its requirements from the start.",
     category: "Software Engineering",

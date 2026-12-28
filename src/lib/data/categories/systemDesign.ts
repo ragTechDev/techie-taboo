@@ -202,7 +202,7 @@ export const systemDesignTabooList: TabooWord[] = [
   {
     index: 25,
     word: "Two-Phase Commit",
-    taboo: ["Transaction", "Distributed", "Prepare", "Commit", "Coordinator"],
+    taboo: ["Transaction", "Distributed", "Prepare", "Rollback", "Coordinator"],
     explanation:
       "A protocol that ensures all nodes in a distributed transaction either commit or roll back together.",
     category: "System Design",

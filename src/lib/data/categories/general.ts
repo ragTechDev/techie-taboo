@@ -86,7 +86,7 @@ export const generalTabooList: TabooWord[] = [
   {
     index: 11,
     word: "Router",
-    taboo: ["Wireless", "Connection", "Data", "Communication", "Data"],
+    taboo: ["Wireless", "Connection", "Data", "Communication", "Internet"],
     explanation:
       "A device that directs traffic between different networks, like connecting your home devices to the internet.",
     category: "General",
@@ -246,7 +246,7 @@ export const generalTabooList: TabooWord[] = [
   {
     index: 31,
     word: "Disrupt",
-    taboo: ["Innovation", "Change", "Revolution", "Breakthrough", "Revolution"],
+    taboo: ["Innovation", "Change", "Revolution", "Breakthrough", "Startup"],
     explanation:
       "To fundamentally alter an industry or market by introducing a new approach that replaces existing methods.",
     category: "General",
@@ -390,7 +390,7 @@ export const generalTabooList: TabooWord[] = [
   {
     index: 49,
     word: "Key Performance Indicator",
-    taboo: ["Metric", "Measure", "Goal", "Target", "Performance"],
+    taboo: ["Metric", "Measure", "Goal", "Target", "Success"],
     explanation:
       "A quantifiable value that shows how effectively an organization is achieving its objectives.",
     category: "General",
@@ -533,10 +533,10 @@ export const generalTabooList: TabooWord[] = [
   },
   {
     index: 67,
-    word: "Twitter",
-    taboo: ["Social Media", "Character", "X", "Elon Musk", "Post"],
+    word: "TikTok",
+    taboo: ["Video", "Dance", "Scroll", "Viral", "ByteDance"],
     explanation:
-      "A social media platform for short public messages, now rebranded as X.",
+      "A social media app where people make and watch short clips, chosen for each person by a recommendation algorithm.",
     category: "General",
   },
   {
@@ -755,7 +755,7 @@ export const generalTabooList: TabooWord[] = [
   {
     index: 94,
     word: "Quantum Computing",
-    taboo: ["Quantum", "Bit", "Superposition", "Entanglement", "Gate"],
+    taboo: ["Physics", "Bit", "Superposition", "Entanglement", "Gate"],
     explanation:
       "A type of computing that exploits subatomic physics to tackle certain problems millions of times faster than today's computers.",
     category: "General",

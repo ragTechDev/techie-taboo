@@ -117,10 +117,10 @@ export const aiTabooList: TabooWord[] = [
   },
   {
     index: 15,
-    word: "GPT-4",
-    taboo: ["OpenAI", "Model", "LLM", "AI", "Text"],
+    word: "Context Window",
+    taboo: ["Token", "Memory", "Limit", "Length", "Prompt"],
     explanation:
-      "A powerful language system developed by OpenAI capable of understanding and generating human-like text.",
+      "The maximum amount of text an AI model can take into account at one time, including your messages and its replies.",
     category: "AI",
   },
   {
@@ -149,10 +149,10 @@ export const aiTabooList: TabooWord[] = [
   },
   {
     index: 19,
-    word: "Diffusers",
-    taboo: ["AI", "Image", "Library", "Stable", "HuggingFace"],
+    word: "Model Context Protocol",
+    taboo: ["Anthropic", "Connect", "Tool", "Standard", "Server"],
     explanation:
-      "A library for running diffusion-based AI image generation models.",
+      "An open standard that lets AI apps plug into outside tools and data sources in one consistent way.",
     category: "AI",
   },
   {

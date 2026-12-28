@@ -152,7 +152,7 @@ export async function generateCardSVG(
           }
         }
       }
-    } catch (_) {
+    } catch {
       /* ignore */
     }
 

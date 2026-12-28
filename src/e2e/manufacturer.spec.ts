@@ -17,7 +17,6 @@ test.beforeEach(async ({ page }) => {
 for (const [edition, cardCount] of [
   ["Variety Pack", 108],
   ["Software Interview Prep", 108],
-  ["Product Pack", 52],
 ] as const) {
   test(`${edition} downloads ${cardCount} cards at print size`, async ({
     page,

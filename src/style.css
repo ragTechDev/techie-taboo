@@ -119,12 +119,6 @@ body {
   margin: 0;
 }
 
-.container {
-  max-width: 700px;
-  margin: auto;
-  padding: 20px;
-}
-
 textarea {
   width: 100%;
   height: 70px;
@@ -165,12 +159,8 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
-#output {
-  width: 100%;
-  overflow-x: auto;
-}
-
-svg {
+/* Only the generated card and box previews, never icons. */
+.card-svg svg {
   display: block;
   margin: 20px auto;
   background: white;
@@ -179,11 +169,7 @@ svg {
 }
 
 @media (max-width: 700px) {
-  .container {
-    padding: 0 5px 20px 5px;
-  }
-
-  svg {
+  .card-svg svg {
     width: 100% !important;
     height: auto !important;
   }

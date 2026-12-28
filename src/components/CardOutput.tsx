@@ -29,7 +29,7 @@ export function CardOutput({
     <Card>
       <CardContent className="space-y-4">
         <div
-          className="rounded-lg p-4 bg-white overflow-x-auto"
+          className="card-svg rounded-lg p-4 bg-white overflow-x-auto"
           data-testid="card-output"
           dangerouslySetInnerHTML={{ __html: output }}
         />

@@ -84,6 +84,7 @@ function BackCoverPreview({ svgOutput }: { svgOutput: string }) {
 
   return (
     <div
+      className="card-svg"
       data-testid="back-cover-svg"
       dangerouslySetInnerHTML={{ __html: croppedSvg }}
       style={{
@@ -345,6 +346,7 @@ export function Packaging() {
               <CardContent>
                 <div className="overflow-auto bg-gray-50 rounded-lg p-4">
                   <div
+                    className="card-svg"
                     data-testid="packaging-svg"
                     dangerouslySetInnerHTML={{ __html: output }}
                     style={{

@@ -2,10 +2,16 @@ import { useState } from "react";
 import { Navigation } from "@/components/Navigation";
 import { CardWorkspace } from "@/components/CardWorkspace";
 import { useCardGeneration } from "../hooks/useCardGeneration";
+import type { CustomCard } from "../types/taboo";
 
 export function CardGenerator() {
   const [selectedCategory, setSelectedCategory] = useState<string>("General");
-  const [customCard, setCustomCard] = useState({ top: "", bottom: "" });
+  const [customCard, setCustomCard] = useState<CustomCard>({
+    topWord: "",
+    topTaboo: "",
+    bottomWord: "",
+    bottomTaboo: "",
+  });
 
   const {
     output,
@@ -19,7 +25,7 @@ export function CardGenerator() {
   } = useCardGeneration({ selectedCategory });
 
   const handleGenerateCustomCard = () => {
-    generateCustomCard(customCard.top, customCard.bottom);
+    generateCustomCard(customCard);
   };
 
   return (

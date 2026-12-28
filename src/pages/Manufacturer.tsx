@@ -555,9 +555,8 @@ export default function Manufacturer() {
                       <Select
                         value={selectedEdition}
                         onValueChange={setSelectedEdition}
-                        data-testid="edition-select"
                       >
-                        <SelectTrigger>
+                        <SelectTrigger data-testid="edition-select">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>

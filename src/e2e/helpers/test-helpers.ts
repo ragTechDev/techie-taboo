@@ -1,61 +1,27 @@
-// Helper functions for E2E tests
-import type { Page } from "@playwright/test";
+import type { Download, Page } from "@playwright/test";
+import { readFile } from "fs/promises";
 
-/**
- * Selects an option from a Radix UI Select component
- * @param page - Playwright page instance
- * @param triggerTestId - Test ID of the trigger button
- * @param optionText - Text of the option to select
- */
-export async function selectRadixOption(
-  page: Page,
-  triggerTestId: string,
-  optionText: string,
-) {
-  // Click the trigger to open the dropdown
-  await page.click(`[data-testid="${triggerTestId}"]`);
-
-  // Wait for dropdown content to appear
-  await page.waitForSelector('[role="option"]');
-
-  // Click the option by text
-  await page.click(`[role="option"]:has-text("${optionText}")`);
-
-  // Wait for dropdown to close
-  await page.waitForSelector('[role="option"]', { state: "hidden" });
+/** Picks an option from a dropdown, found by its trigger's test ID. */
+export async function chooseOption(page: Page, testId: string, option: string) {
+  await page.getByTestId(testId).click();
+  await page
+    .getByRole("option", { name: option, exact: true })
+    .or(page.getByRole("menuitem", { name: option, exact: true }))
+    .click();
 }
 
-/**
- * Selects an option from a Radix UI DropdownMenu component
- * @param page - Playwright page instance
- * @param triggerTestId - Test ID of the trigger button
- * @param optionText - Text of the option to select
- */
-export async function selectDropdownMenuOption(
-  page: Page,
-  triggerTestId: string,
-  optionText: string,
-) {
-  // Click the trigger to open the dropdown
-  await page.click(`[data-testid="${triggerTestId}"]`);
-
-  // Wait for dropdown content to appear
-  await page.waitForSelector('[role="menuitem"]');
-
-  // Click the option by text
-  await page.click(`[role="menuitem"]:has-text("${optionText}")`);
-
-  // Wait for dropdown to close
-  await page.waitForSelector('[role="menuitem"]', { state: "hidden" });
+/** Clicks something that starts a download, and returns the file. */
+export async function clickToDownload(page: Page, testId: string) {
+  const downloadPromise = page.waitForEvent("download", { timeout: 110_000 });
+  await page.getByTestId(testId).click();
+  return downloadPromise;
 }
 
-/**
- * Waits for SVG content to be rendered
- * @param page - Playwright page instance
- * @param testId - Test ID of the SVG container
- */
-export async function waitForSVG(page: Page, testId: string) {
-  await page.waitForSelector(`[data-testid="${testId}"] svg`, {
-    timeout: 10000,
-  });
+export async function readDownload(download: Download): Promise<Buffer> {
+  return readFile(await download.path());
+}
+
+/** A PNG stores its width and height at bytes 16 and 20. */
+export function pngSize(png: Buffer) {
+  return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
 }

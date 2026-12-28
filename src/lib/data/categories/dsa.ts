@@ -277,13 +277,7 @@ export const dsaTabooList: TabooWord[] = [
   {
     index: 35,
     word: "Topological Sort",
-    taboo: [
-      "Directed Acyclic Graph",
-      "Order",
-      "Node",
-      "Dependencies",
-      "Linear",
-    ],
+    taboo: ["Graph", "Order", "Node", "Dependencies", "Linear"],
     explanation:
       "Ordering tasks so every dependency comes before the work that needs it, like a build order where prerequisites always come first.",
     category: "Data Structures & Algorithms",
@@ -355,7 +349,7 @@ export const dsaTabooList: TabooWord[] = [
   {
     index: 44,
     word: "Binary Search Tree",
-    taboo: ["Ordered", "Left", "Right", "Search", "Insert"],
+    taboo: ["Ordered", "Left", "Right", "Node", "Insert"],
     explanation:
       "A binary tree where left children are smaller and right children are larger than the parent.",
     category: "Data Structures & Algorithms",
@@ -411,7 +405,7 @@ export const dsaTabooList: TabooWord[] = [
   {
     index: 51,
     word: "Bloom Filter",
-    taboo: ["Probabilistic", "Hash", "Recommend", "Positive", "Filter"],
+    taboo: ["Probabilistic", "Hash", "Recommend", "Positive", "Membership"],
     explanation:
       "A space-efficient probabilistic data structure used to test whether an element is in a set.",
     category: "Data Structures & Algorithms",

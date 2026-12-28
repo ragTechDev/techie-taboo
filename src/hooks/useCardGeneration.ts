@@ -4,7 +4,16 @@ import {
   generateSVG,
   generateMultipleSVGs,
 } from "../lib/renderers/cardRenderer";
-import type { TabooCard } from "../types/taboo";
+import { pairWords } from "../lib/utils/wordPairing";
+import type { TabooCard, TabooWord } from "../types/taboo";
+
+const buildCards = (words: TabooWord[], idPrefix: string): TabooCard[] =>
+  pairWords(words).map(([top, bottom], i) => ({
+    id: `${idPrefix}-${Date.now()}-${i}`,
+    top,
+    bottom,
+    createdAt: new Date(),
+  }));
 
 interface UseCardGenerationProps {
   selectedCategory: string;
@@ -29,15 +38,7 @@ export function useCardGeneration({
     const generateCards = async () => {
       if (filteredCards.length < 2) return;
 
-      const pairs: TabooCard[] = [];
-      for (let i = 0; i < filteredCards.length - 1; i += 2) {
-        pairs.push({
-          id: `${selectedCategory}-${Date.now()}-${i}`,
-          top: filteredCards[i],
-          bottom: filteredCards[i + 1],
-          createdAt: new Date(),
-        });
-      }
+      const pairs = buildCards(filteredCards, selectedCategory);
       if (pairs.length === 0) return;
 
       // Generate the first card individually so it appears immediately and
@@ -70,15 +71,7 @@ export function useCardGeneration({
     const shuffled = [...filteredCards].sort(() => Math.random() - 0.5);
 
     // Always generate all possible pairs for carousel from shuffled cards
-    const pairs = [];
-    for (let i = 0; i < shuffled.length - 1; i += 2) {
-      pairs.push({
-        id: `shuffle-${Date.now()}-${i}`,
-        top: shuffled[i],
-        bottom: shuffled[i + 1],
-        createdAt: new Date(),
-      });
-    }
+    const pairs = buildCards(shuffled, "shuffle");
 
     if (pairs.length > 0) {
       const svgs = await generateMultipleSVGs(pairs, {

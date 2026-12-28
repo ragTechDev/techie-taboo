@@ -22,8 +22,8 @@ import {
   svgToPngPrint,
   downloadBlob,
 } from "../lib/utils/svgUtils";
+import { buildDeckPairs } from "../lib/utils/deckBuilder";
 import JSZip from "jszip";
-import type { TabooCard } from "../types/taboo";
 
 const I18N = {
   en: {
@@ -194,49 +194,10 @@ export default function Manufacturer() {
   const edition =
     PACKAGING_VERSIONS[selectedEdition as keyof typeof PACKAGING_VERSIONS];
 
-  const resolveCategoryAlias = (category: string) => {
-    if (category === "Game Development") return "Game Dev";
-    return category;
-  };
-
-  const buildEditionPairsFromCounts = () => {
-    if (!edition) return [] as TabooCard[];
-
-    const counts = edition.categoryCounts || {};
-    const buckets = Object.entries(counts)
-      .map(([rawCategory, wordCount]) => {
-        const category = resolveCategoryAlias(rawCategory);
-        const pool = tabooList.filter((card) => card.category === category);
-        return {
-          category,
-          pool,
-          pairTarget: Math.floor(wordCount / 2),
-          pairCount: 0,
-          cursor: 0,
-        };
-      })
-      .filter((bucket) => bucket.pool.length > 0 && bucket.pairTarget > 0);
-
-    const pairs: TabooCard[] = [];
-
-    for (const bucket of buckets) {
-      while (bucket.pairCount < bucket.pairTarget) {
-        const top = bucket.pool[bucket.cursor % bucket.pool.length];
-        const bottom = bucket.pool[(bucket.cursor + 1) % bucket.pool.length];
-        bucket.cursor += 2;
-        bucket.pairCount += 1;
-
-        pairs.push({
-          id: `${selectedEdition}-${bucket.category}-${bucket.pairCount}`,
-          top,
-          bottom,
-          createdAt: new Date(),
-        });
-      }
-    }
-
-    return pairs;
-  };
+  const buildEditionPairsFromCounts = () =>
+    edition
+      ? buildDeckPairs(selectedEdition, edition.categoryCounts, tabooList)
+      : [];
 
   useEffect(() => {
     setStatus(t.statusReady);

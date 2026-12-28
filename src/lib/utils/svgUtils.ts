@@ -25,6 +25,9 @@ export async function svgToPng(
   // document.fonts instead of the SVG-as-img sandbox, ensuring custom
   // fonts work in all browsers including WeChat/QQ/Baidu.
   const canvg = await Canvg.from(ctx, svgString);
+  // Without this, canvg shrinks the canvas to the SVG's own size and the
+  // print resolution is lost
+  canvg.resize(width, height);
   await canvg.render();
 
   return new Promise((resolve, reject) => {

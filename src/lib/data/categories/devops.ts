@@ -5,7 +5,7 @@ export const devopsTabooList: TabooWord[] = [
   {
     index: 1,
     word: "Continuous Integration",
-    taboo: ["CI", "Build", "Jenkins", "Automated", "Pipeline"],
+    taboo: ["Merge", "Build", "Jenkins", "Automated", "Pipeline"],
     explanation:
       "Automatically testing and merging code changes frequently to catch issues early.",
     category: "DevOps",
@@ -13,7 +13,7 @@ export const devopsTabooList: TabooWord[] = [
   {
     index: 2,
     word: "Continuous Deployment",
-    taboo: ["CD", "Release", "Automated", "Production", "Pipeline"],
+    taboo: ["Ship", "Release", "Automated", "Production", "Pipeline"],
     explanation:
       "Automatically releasing code changes to production after passing all tests.",
     category: "DevOps",
@@ -45,7 +45,7 @@ export const devopsTabooList: TabooWord[] = [
   {
     index: 6,
     word: "Infrastructure as Code",
-    taboo: ["IaC", "Terraform", "Configuration", "Automated", "Provision"],
+    taboo: ["Cloud", "Terraform", "Configuration", "Automated", "Provision"],
     explanation:
       "Managing and provisioning infrastructure through code files rather than manual processes.",
     category: "DevOps",
@@ -196,13 +196,7 @@ export const devopsTabooList: TabooWord[] = [
   {
     index: 25,
     word: "SRE",
-    taboo: [
-      "Site Reliability Engineering",
-      "Operations",
-      "Google",
-      "Uptime",
-      "Automation",
-    ],
+    taboo: ["On-call", "Operations", "Google", "Uptime", "Automation"],
     explanation:
       "Applying software engineering principles to infrastructure and operations problems.",
     category: "DevOps",
@@ -330,7 +324,7 @@ export const devopsTabooList: TabooWord[] = [
   {
     index: 41,
     word: "Service Level Objective",
-    taboo: ["SLO", "Target", "Uptime", "Performance", "Goal"],
+    taboo: ["Reliability", "Target", "Uptime", "Performance", "Goal"],
     explanation:
       "A target value or range for a service level measured by an indicator.",
     category: "DevOps",
@@ -338,7 +332,7 @@ export const devopsTabooList: TabooWord[] = [
   {
     index: 42,
     word: "Service Level Indicator",
-    taboo: ["SLI", "Metric", "Measure", "Performance", "SLO"],
+    taboo: ["Latency", "Metric", "Measure", "Performance", "SLO"],
     explanation:
       "A measurable signal, like uptime or response time, used to evaluate how well a service is performing.",
     category: "DevOps",
@@ -409,7 +403,7 @@ export const devopsTabooList: TabooWord[] = [
   {
     index: 51,
     word: "Application Performance Monitoring",
-    taboo: ["APM", "Trace", "Response", "Slow", "New Relic"],
+    taboo: ["Dashboard", "Trace", "Response", "Slow", "New Relic"],
     explanation:
       "Monitoring and managing performance and availability of software applications.",
     category: "DevOps",

@@ -774,7 +774,7 @@ export const softwareEngineeringTabooList: TabooWord[] = [
   {
     index: 95,
     word: "Simple Storage Service",
-    taboo: ["Amazon Web Services", "Bucket", "Image", "Cloud", "Object"],
+    taboo: ["AWS", "Bucket", "Image", "Cloud", "Object"],
     explanation:
       "A cloud object storage service from AWS offering scalable storage for any type of data, accessed via buckets.",
     category: "Software Engineering",
@@ -822,7 +822,7 @@ export const softwareEngineeringTabooList: TabooWord[] = [
   {
     index: 101,
     word: "Test-Driven Development",
-    taboo: ["Red", "Green", "Refactor", "Test", "Code"],
+    taboo: ["Red", "Green", "Refactor", "First", "Code"],
     explanation:
       "Writing tests before writing code to ensure each feature meets its requirements from the start.",
     category: "Software Engineering",

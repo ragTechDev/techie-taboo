@@ -7,6 +7,7 @@ import {
   ensureEmbeddedFonts,
   ensureEmbeddedTechybaraImages,
 } from "../utils/fontUtils";
+import { layoutTitle, type TitleLayout } from "../utils/titleLayout";
 
 const DEFAULT_OPTIONS: CardGenerationOptions = {
   baseColor: "#17424A",
@@ -86,97 +87,25 @@ export async function generateCardSVG(
       ? opts.background
       : categoryColor || opts.background;
 
-  // Helper to split and size text with proper wrapping
-  function splitAndSizeText(text: string, baseSize = 54, maxWidth = 490) {
-    try {
-      const fontFamily = "Monospace, 'Sometype Mono', monospace";
-      // Check if we're in a browser environment
-      if (typeof window === "undefined" || typeof document === "undefined") {
-        return { lines: [text], fontSize: baseSize };
-      }
+  // Wrap and size a title using the real width of the bold card font
+  function getTitleLayout(text: string): TitleLayout {
+    const ctx =
+      typeof document === "undefined"
+        ? null
+        : document.createElement("canvas").getContext("2d");
+    // Without a canvas, use the font's fixed character width
+    if (!ctx) return layoutTitle(text, (t) => t.length * 0.605);
+    ctx.font = `bold 100px Monospace, 'Sometype Mono', monospace`;
+    return layoutTitle(text, (t) => ctx.measureText(t).width / 100);
+  }
 
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
-      if (!ctx) {
-        return { lines: [text], fontSize: baseSize };
-      }
-
-      ctx.font = `bold ${baseSize}px ${fontFamily}`;
-      const w = ctx.measureText(text).width;
-
-      // First, check for special break points like parentheses
-      // Note: Only use ' / ' with spaces, not '/' alone, to avoid splitting acronyms like CI/CD
-      const specialBreaks = [" (", ") ", " / ", " - "];
-      for (const bp of specialBreaks) {
-        const idx = text.indexOf(bp);
-        if (idx > 0 && idx < text.length - 1) {
-          let line1, line2;
-          if (bp === " (") {
-            // For ' (' keep everything before the space on line 1, start line 2 with '('
-            line1 = text.substring(0, idx).trim();
-            line2 = text.substring(idx + 1).trim(); // Skip the space, keep the '('
-          } else {
-            // For other breaks, split at the break point but keep the character
-            line1 = text.substring(0, idx + bp.length).trim();
-            line2 = text.substring(idx + bp.length).trim();
-          }
-
-          // Try 44px first, then 40px if needed
-          for (const fontSize of [44, 40]) {
-            ctx.font = `bold ${fontSize}px ${fontFamily}`;
-            const w1 = ctx.measureText(line1).width;
-            const w2 = ctx.measureText(line2).width;
-
-            if (w1 <= maxWidth && w2 <= maxWidth) {
-              return { lines: [line1, line2], fontSize };
-            }
-          }
-        }
-      }
-
-      // Always split multi-word phrases (3+ words) after 2 words
-      const words = text.split(" ");
-      if (words.length >= 3) {
-        const line1 = words.slice(0, 2).join(" ");
-        const line2 = words.slice(2).join(" ");
-
-        // Try 44px first, then 40px if needed
-        for (const fontSize of [44, 40]) {
-          ctx.font = `bold ${fontSize}px ${fontFamily}`;
-          const w1 = ctx.measureText(line1).width;
-          const w2 = ctx.measureText(line2).width;
-
-          if (w1 <= maxWidth && w2 <= maxWidth) {
-            return { lines: [line1, line2], fontSize };
-          }
-        }
-
-        // If even at 40px it doesn't fit, try smaller sizes
-        for (let fontSize = 38; fontSize >= 32; fontSize -= 2) {
-          ctx.font = `bold ${fontSize}px ${fontFamily}`;
-          const w1 = ctx.measureText(line1).width;
-          const w2 = ctx.measureText(line2).width;
-
-          if (w1 <= maxWidth && w2 <= maxWidth) {
-            return { lines: [line1, line2], fontSize };
-          }
-        }
-      }
-
-      // If text fits on one line (1-2 words), return as-is
-      if (w <= maxWidth) {
-        return { lines: [text], fontSize: baseSize };
-      }
-
-      // Otherwise, shrink to fit on one line
-      const ratio = maxWidth / w;
-      return {
-        lines: [text],
-        fontSize: Math.max(24, Math.floor(baseSize * ratio)),
-      };
-    } catch (_) {
-      return { lines: [text], fontSize: baseSize };
-    }
+  function renderTitle(id: string, { lines, fontSize, lineY }: TitleLayout) {
+    return lines
+      .map(
+        (line, i) =>
+          `<text ${i === 0 ? `id="${id}" ` : ""}x="250" y="${lineY[i]}" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${fontSize}" fill="${textColor}" font-weight="bold">${line}</text>`,
+      )
+      .join("");
   }
 
   // Returns fontSize, lineSpacing, and startY so words are centered in the white box.
@@ -234,8 +163,8 @@ export async function generateCardSVG(
   const peekOutImageHref =
     techybaraImages.peekOut || "/assets/techybara/peek out.png";
 
-  const topTextInfo = splitAndSizeText(top.word);
-  const bottomTextInfo = splitAndSizeText(bottom.word);
+  const topTextInfo = getTitleLayout(top.word);
+  const bottomTextInfo = getTitleLayout(bottom.word);
   const topTabooLayout = getTabooLayout(top.taboo);
   const bottomTabooLayout = getTabooLayout(bottom.taboo);
   // Use the smaller font size for both halves so the card looks uniform
@@ -269,12 +198,7 @@ export async function generateCardSVG(
     <rect x="0" y="0" width="500" height="810" rx="40" ry="40" fill="${baseColor}"/>
     <rect x="0" y="0" width="500" height="810" rx="40" ry="40" fill="url(#${patternId})" filter="url(#${blurId})"/>
     <g id="top-half">
-      ${
-        topTextInfo.lines.length === 1
-          ? `<text id="topWordText" x="250" y="90" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${topTextInfo.fontSize}" fill="${textColor}" font-weight="bold">${topTextInfo.lines[0]}</text>`
-          : `<text id="topWordText" x="250" y="65" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${topTextInfo.fontSize}" fill="${textColor}" font-weight="bold">${topTextInfo.lines[0]}</text>
-           <text x="250" y="110" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${topTextInfo.fontSize}" fill="${textColor}" font-weight="bold">${topTextInfo.lines[1]}</text>`
-      }
+      ${renderTitle("topWordText", topTextInfo)}
       <rect x="50" y="140" width="400" height="250" rx="20" ry="20" fill="white" opacity="0.85"/>
       ${top.taboo
         .map(
@@ -285,12 +209,7 @@ export async function generateCardSVG(
       <image href="${teacherImageHref}" x="400" y="320" width="80" height="80"/>
     </g>
     <g id="bottom-half" transform="translate(500,810) rotate(180)">
-      ${
-        bottomTextInfo.lines.length === 1
-          ? `<text id="bottomWordText" x="250" y="90" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${bottomTextInfo.fontSize}" fill="${textColor}" font-weight="bold">${bottomTextInfo.lines[0]}</text>`
-          : `<text id="bottomWordText" x="250" y="65" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${bottomTextInfo.fontSize}" fill="${textColor}" font-weight="bold">${bottomTextInfo.lines[0]}</text>
-           <text x="250" y="110" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${bottomTextInfo.fontSize}" fill="${textColor}" font-weight="bold">${bottomTextInfo.lines[1]}</text>`
-      }
+      ${renderTitle("bottomWordText", bottomTextInfo)}
       <rect x="50" y="140" width="400" height="250" rx="20" ry="20" fill="white" opacity="0.85"/>
       ${bottom.taboo
         .map(

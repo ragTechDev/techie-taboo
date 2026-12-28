@@ -13,6 +13,14 @@ export interface TabooCard {
   createdAt: Date;
 }
 
+/** What someone types into the custom card form */
+export interface CustomCard {
+  topWord: string;
+  topTaboo: string;
+  bottomWord: string;
+  bottomTaboo: string;
+}
+
 export interface Category {
   name: string;
   color: string;

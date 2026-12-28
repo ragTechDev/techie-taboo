@@ -1,11 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { tabooList } from "../lib/data/tabooList";
 import {
   generateSVG,
   generateMultipleSVGs,
 } from "../lib/renderers/cardRenderer";
+import { parseCustomCard } from "../lib/utils/customCard";
 import { pairWords } from "../lib/utils/wordPairing";
-import type { TabooCard, TabooWord } from "../types/taboo";
+import type { CustomCard, TabooCard, TabooWord } from "../types/taboo";
 
 const buildCards = (words: TabooWord[], idPrefix: string): TabooCard[] =>
   pairWords(words).map(([top, bottom], i) => ({
@@ -26,6 +27,10 @@ export function useCardGeneration({
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [generatedCards, setGeneratedCards] = useState<string[]>([]);
 
+  // Only the most recent request may update the page, so a slow batch can't
+  // replace a card made after it
+  const latestRun = useRef(0);
+
   // Filter cards by category
   const filteredCards = tabooList.filter(
     (card) => card.category === selectedCategory,
@@ -33,7 +38,7 @@ export function useCardGeneration({
 
   // Generate cards when category changes or on initial load
   useEffect(() => {
-    let cancelled = false;
+    const run = ++latestRun.current;
 
     const generateCards = async () => {
       if (filteredCards.length < 2) return;
@@ -46,7 +51,7 @@ export function useCardGeneration({
       const firstSvg = await generateSVG(pairs[0], {
         category: selectedCategory,
       });
-      if (cancelled) return;
+      if (run !== latestRun.current) return;
       setOutput(firstSvg);
       setGeneratedCards([firstSvg]);
       setCurrentCardIndex(0);
@@ -55,15 +60,12 @@ export function useCardGeneration({
         const rest = await generateMultipleSVGs(pairs.slice(1), {
           category: selectedCategory,
         });
-        if (cancelled) return;
+        if (run !== latestRun.current) return;
         setGeneratedCards([firstSvg, ...rest]);
       }
     };
 
     generateCards();
-    return () => {
-      cancelled = true;
-    };
   }, [selectedCategory]);
 
   // Shuffle cards in the current category
@@ -74,9 +76,11 @@ export function useCardGeneration({
     const pairs = buildCards(shuffled, "shuffle");
 
     if (pairs.length > 0) {
+      const run = ++latestRun.current;
       const svgs = await generateMultipleSVGs(pairs, {
         category: selectedCategory,
       });
+      if (run !== latestRun.current) return;
       setGeneratedCards(svgs);
       setOutput(svgs[0]);
       setCurrentCardIndex(0);
@@ -84,38 +88,19 @@ export function useCardGeneration({
   };
 
   // Generate custom card
-  const generateCustomCard = async (topWord: string, bottomWord: string) => {
-    if (!topWord.trim() || !bottomWord.trim()) return;
+  const generateCustomCard = async (customCard: CustomCard) => {
+    const [top, bottom] = parseCustomCard(customCard, selectedCategory);
+    const run = ++latestRun.current;
 
-    const card: TabooCard = {
-      id: `custom-${Date.now()}`,
-      top: {
-        index: -1,
-        word: topWord.trim(),
-        taboo: bottomWord
-          .split(",")
-          .map((t) => t.trim())
-          .filter((t) => t),
-        explanation: "",
-        category: selectedCategory,
-      },
-      bottom: {
-        index: -1,
-        word: bottomWord.trim(),
-        taboo: [],
-        explanation: "",
-        category: selectedCategory,
-      },
-      createdAt: new Date(),
-    };
-
-    const svg = await generateSVG(card, {
-      category: selectedCategory,
-    });
+    const svg = await generateSVG(
+      { id: `custom-${Date.now()}`, top, bottom, createdAt: new Date() },
+      { category: selectedCategory },
+    );
+    if (run !== latestRun.current) return;
 
     setOutput(svg);
     setCurrentCardIndex(0);
-    setGeneratedCards([]);
+    setGeneratedCards([svg]);
   };
 
   // Carousel navigation

@@ -26,6 +26,16 @@ function toFontSrc(fontData: string | undefined, fallbackPath: string): string {
   return fallbackPath;
 }
 
+const XML_ENTITIES: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+};
+
+// Custom cards can contain any text, which must not be read as markup
+const escapeXml = (text: string) =>
+  text.replace(/[&<>]/g, (char) => XML_ENTITIES[char]);
+
 export async function generateCardSVG(
   card: TabooCard,
   options: Partial<CardGenerationOptions> = {},
@@ -103,7 +113,7 @@ export async function generateCardSVG(
     return lines
       .map(
         (line, i) =>
-          `<text ${i === 0 ? `id="${id}" ` : ""}x="250" y="${lineY[i]}" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${fontSize}" fill="${textColor}" font-weight="bold">${line}</text>`,
+          `<text ${i === 0 ? `id="${id}" ` : ""}x="250" y="${lineY[i]}" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${fontSize}" fill="${textColor}" font-weight="bold">${escapeXml(line)}</text>`,
       )
       .join("");
   }
@@ -203,7 +213,7 @@ export async function generateCardSVG(
       ${top.taboo
         .map(
           (w, i) =>
-            `<text x="250" y="${topTabooLayout.startY + i * topTabooLayout.lineSpacing}" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${topTabooLayout.fontSize}" fill="#062E35">${w}</text>`,
+            `<text x="250" y="${topTabooLayout.startY + i * topTabooLayout.lineSpacing}" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${topTabooLayout.fontSize}" fill="#062E35">${escapeXml(w)}</text>`,
         )
         .join("")}
       <image href="${teacherImageHref}" x="400" y="320" width="80" height="80"/>
@@ -214,7 +224,7 @@ export async function generateCardSVG(
       ${bottom.taboo
         .map(
           (w, i) =>
-            `<text x="250" y="${bottomTabooLayout.startY + i * bottomTabooLayout.lineSpacing}" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${bottomTabooLayout.fontSize}" fill="#062E35">${w}</text>`,
+            `<text x="250" y="${bottomTabooLayout.startY + i * bottomTabooLayout.lineSpacing}" text-anchor="middle" font-family="Monospace, 'Sometype Mono', monospace" font-size="${bottomTabooLayout.fontSize}" fill="#062E35">${escapeXml(w)}</text>`,
         )
         .join("")}
       <image href="${peekOutImageHref}" x="420" y="280" width="90" height="70"/>

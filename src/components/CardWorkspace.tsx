@@ -1,16 +1,17 @@
 import { CardControls } from "./CardControls";
 import { CardOutput } from "./CardOutput";
 import { CustomCardInput } from "./CustomCardInput";
+import type { CustomCard } from "../types/taboo";
 
 interface CardWorkspaceProps {
   selectedCategory: string;
-  customCard: { top: string; bottom: string };
+  customCard: CustomCard;
   output: string;
   currentCardIndex: number;
   generatedCards: string[];
   onCategoryChange: (value: string) => void;
   onShuffle: () => void;
-  onCustomCardChange: (card: { top: string; bottom: string }) => void;
+  onCustomCardChange: (card: CustomCard) => void;
   onGenerateCustom: () => void;
   onExportSVG: () => void;
   onExportPNG: () => void;

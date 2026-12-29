@@ -36,14 +36,14 @@ export function CardControls({
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-end gap-4">
           <div className="space-y-2 min-w-[200px]">
             <Label htmlFor="category">Category</Label>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="outline"
-                  className="w-full justify-between h-10 pr-8"
+                  className="m-0 w-full justify-between h-10 pr-8"
                   data-testid="category-select"
                 >
                   <span className="truncate">{selectedCategory}</span>
@@ -62,7 +62,11 @@ export function CardControls({
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-          <Button onClick={onShuffle} data-testid="generate-button">
+          <Button
+            onClick={onShuffle}
+            data-testid="generate-button"
+            className="m-0 h-10"
+          >
             Shuffle Cards
           </Button>
         </div>

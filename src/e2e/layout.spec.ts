@@ -23,3 +23,17 @@ test("pages use the full width on a desktop", async ({ page }) => {
     expect(width, path).toBeGreaterThan(900);
   }
 });
+
+test("Shuffle Cards lines up with the category dropdown", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/");
+  const select = await page.getByTestId("category-select").boundingBox();
+  const shuffle = await page.getByTestId("generate-button").boundingBox();
+  // Side by side on a wide screen: same top and bottom edge.
+  expect(shuffle!.x).toBeGreaterThan(select!.x + select!.width);
+  expect(shuffle!.y).toBeCloseTo(select!.y, 0);
+  expect(shuffle!.y + shuffle!.height).toBeCloseTo(
+    select!.y + select!.height,
+    0,
+  );
+});

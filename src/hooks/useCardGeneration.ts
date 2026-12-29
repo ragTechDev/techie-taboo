@@ -66,6 +66,9 @@ export function useCardGeneration({
     };
 
     generateCards();
+    // filteredCards is derived from selectedCategory, so it only needs to
+    // re-run when the category changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCategory]);
 
   // Shuffle cards in the current category

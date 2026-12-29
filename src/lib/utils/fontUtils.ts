@@ -34,7 +34,7 @@ export function resolveAssetUrl(path: string): string {
   if (typeof window === "undefined" || !window.location) return path;
   try {
     return new URL(path, window.location.href).href;
-  } catch (_) {
+  } catch {
     return path;
   }
 }
@@ -102,9 +102,8 @@ export async function loadFontAsBase64(url: string): Promise<string> {
   // Convert ArrayBuffer to base64 in chunks to avoid stack overflow
   const chunkSize = 0x8000; // 32KB chunks
   const chunks: string[] = [];
-  let i = 0;
 
-  for (i = 0; i < buffer.byteLength; i += chunkSize) {
+  for (let i = 0; i < buffer.byteLength; i += chunkSize) {
     const chunk = buffer.slice(i, i + chunkSize);
     chunks.push(
       String.fromCharCode.apply(null, Array.from(new Uint8Array(chunk))),

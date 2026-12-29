@@ -34,7 +34,7 @@ function getEvenSamplesFromCategory(category: string, targetCount: number) {
   const pool = tabooList.filter((item) => item.category === category);
   if (pool.length === 0) return [];
 
-  let count = Math.min(targetCount, pool.length);
+  const count = Math.min(targetCount, pool.length);
 
   // For odd counts, just take the count as-is (we need 1 card sometimes)
   if (count < 1) return pool.length > 0 ? [pool[0]] : [];
@@ -107,7 +107,7 @@ function resolveAssetUrl(url: string): string {
   if (typeof window === "undefined") return url;
   try {
     return new URL(url, window.location.href).href;
-  } catch (_) {
+  } catch {
     return url;
   }
 }

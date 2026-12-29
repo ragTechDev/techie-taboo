@@ -115,14 +115,14 @@ export async function inlineSvgImages(svgMarkup: string): Promise<string> {
     let absUrl: string;
     try {
       absUrl = new URL(href, window.location.href).href;
-    } catch (_) {
+    } catch {
       continue;
     }
 
     let res: Response;
     try {
       res = await fetch(absUrl, { cache: "force-cache" });
-    } catch (_) {
+    } catch {
       continue;
     }
     if (!res.ok) continue;
@@ -130,14 +130,14 @@ export async function inlineSvgImages(svgMarkup: string): Promise<string> {
     let blob: Blob;
     try {
       blob = await res.blob();
-    } catch (_) {
+    } catch {
       continue;
     }
 
     let dataUrl: string;
     try {
       dataUrl = await blobToDataUrl(blob);
-    } catch (_) {
+    } catch {
       continue;
     }
 
@@ -168,7 +168,7 @@ export async function inlineSvgImagesHighRes(
     let absUrl: string;
     try {
       absUrl = new URL(href, window.location.href).href;
-    } catch (_) {
+    } catch {
       continue;
     }
 
@@ -237,7 +237,7 @@ export async function svgToPngPrint(
   let inlinedMarkup = String(svgMarkup);
   try {
     inlinedMarkup = await inlineSvgImages(inlinedMarkup);
-  } catch (_) {
+  } catch {
     inlinedMarkup = String(svgMarkup);
   }
 

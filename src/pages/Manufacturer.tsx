@@ -228,7 +228,7 @@ export default function Manufacturer() {
       ]);
       document.fonts.add(loaded);
       document.fonts.add(loadedBold);
-    } catch (_) {
+    } catch {
       // Continue — fall back to CSS @font-face
     }
     await document.fonts.ready;
@@ -308,7 +308,7 @@ export default function Manufacturer() {
       document.fonts.add(loadedGaegu);
       document.fonts.add(loadedMono);
       document.fonts.add(loadedMonoBold);
-    } catch (_) {
+    } catch {
       // Continue — fall back to CSS @font-face
     }
     await document.fonts.ready;
@@ -369,7 +369,7 @@ export default function Manufacturer() {
       document.fonts.add(loadedGaegu);
       document.fonts.add(loadedMono);
       document.fonts.add(loadedMonoBold);
-    } catch (_) {
+    } catch {
       // Continue — fall back to CSS @font-face
     }
     await document.fonts.ready;
@@ -462,7 +462,7 @@ export default function Manufacturer() {
       document.fonts.add(loadedGaegu);
       document.fonts.add(loadedMono);
       document.fonts.add(loadedMonoBold);
-    } catch (_) {
+    } catch {
       // Continue — fall back to CSS @font-face
     }
     await document.fonts.ready;
